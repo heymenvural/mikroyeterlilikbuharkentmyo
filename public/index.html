@@ -5,77 +5,90 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Sunum Teslimi | Mikro Yeterlilik, Buharkent MYO</title>
 <meta name="description" content="Mikro yeterlilik dersi için HTML sunum teslim sayfası.">
+<meta name="theme-color" content="#16080f">
 <link rel="icon" href="/simge.svg" type="image/svg+xml">
+<link rel="preload" href="/font/bricolage-grotesque-latin-standard-normal.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="/stil.css">
 </head>
 <body>
-<header class="kap ust"><span>Buharkent MYO, Mikro Yeterlilik</span><a href="/panel">Hoca girişi</a></header>
-
-<main class="kap">
-  <div id="form-bolumu">
-    <div class="giris">
-      <svg class="buhar" viewBox="0 0 500 220" preserveAspectRatio="xMidYMax meet" fill="none" aria-hidden="true">
-        <path pathLength="100" d="M70 220c-26 -28 -26 -44 0 -72s26 -44 0 -72s-26 -44 0 -76"/>
-        <path pathLength="100" d="M160 220c-34 -28 -34 -44 0 -72s34 -44 0 -72s-34 -44 0 -76"/>
-        <path pathLength="100" d="M250 220c-28 -28 -28 -44 0 -72s28 -44 0 -72s-28 -44 0 -76"/>
-        <path pathLength="100" d="M340 220c-36 -28 -36 -44 0 -72s36 -44 0 -72s-36 -44 0 -76"/>
-        <path pathLength="100" d="M430 220c-26 -28 -26 -44 0 -72s26 -44 0 -72s-26 -44 0 -76"/>
-      </svg>
-      <h1>HTML sunumunu teslim et</h1>
-      <p>Bilgilerini yaz, sunumunu seç, önizlemesine bak ve gönder. Sunum tek bir .html dosyası olmalı ve 3 MB’ı geçmemeli.</p>
+<canvas id="sahne" aria-hidden="true"></canvas>
+<main class="kap duzen">
+  <section class="sol">
+    <p class="okul">Buharkent MYO, Mikro Yeterlilik</p>
+    <h1>HTML sunumunu teslim et</h1>
+    <div class="sayac" id="sayac" aria-hidden="true">
+      <div class="gun"><span class="rakamlar" data-birim="gun"></span><small>gün</small></div>
+      <div class="saat">
+        <div class="birim"><span class="rakamlar" data-birim="saat"></span><small>saat</small></div>
+        <div class="birim"><span class="rakamlar" data-birim="dakika"></span><small>dakika</small></div>
+        <div class="birim"><span class="rakamlar" data-birim="saniye"></span><small>saniye</small></div>
+      </div>
+      <p class="sure-doldu" id="sure-doldu" hidden>Teslim saati geçti</p>
     </div>
+    <p class="son" id="son"></p>
+  </section>
 
-    <form id="form" class="teslim" novalidate>
-      <div class="alanlar">
-        <fieldset>
-          <legend>Sunumu nasıl hazırladın?</legend>
-          <div class="secim">
-            <label><input type="radio" name="tur" value="bireysel" checked><span>Bireysel</span></label>
-            <label><input type="radio" name="tur" value="grup"><span>Grup</span></label>
-          </div>
-        </fieldset>
+  <div class="kart" id="kart">
+    <form id="form" novalidate>
+      <ol class="ilerleme" id="ilerleme"><li>Katılım</li><li>Bilgiler</li><li>Sunum</li></ol>
 
+      <section class="adim">
+        <h2 tabindex="-1" id="soru">Sunumu nasıl hazırladın?</h2>
+        <div class="karolar" role="radiogroup" aria-labelledby="soru">
+          <label class="karo"><input type="radio" name="tur" value="bireysel" checked><span>
+            <svg viewBox="0 0 160 122" aria-hidden="true"><g class="on"><circle cx="80" cy="38" r="21.75"/><path d="M40.85 122c0-55 14.5-55 39.15-55s39.15 0 39.15 55z"/></g></svg>
+            <span>Bireysel<small>Tek başıma</small></span></span></label>
+          <label class="karo"><input type="radio" name="tur" value="grup"><span>
+            <svg viewBox="0 0 160 122" aria-hidden="true"><g class="yan"><circle cx="36" cy="58" r="15"/><path d="M9 122c0-44 10-44 27-44s27 0 27 44z"/></g><g class="yan"><circle cx="124" cy="58" r="15"/><path d="M97 122c0-44 10-44 27-44s27 0 27 44z"/></g><g class="on"><circle cx="80" cy="44" r="19.5"/><path d="M44.9 122c0-52 13-52 35.1-52s35.1 0 35.1 52z"/></g></svg>
+            <span>Grup<small>2-10 kişi</small></span></span></label>
+        </div>
+        <div class="gezin"><button type="button" class="ana ileri">Devam et <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5"/></svg></button></div>
+      </section>
+
+      <section class="adim" hidden>
+        <h2 tabindex="-1" id="bilgi-baslik">Seni tanıyalım</h2>
         <div id="grup-alani" hidden>
           <label for="grupAdi">Grup adı</label>
           <input type="text" id="grupAdi" name="grupAdi" maxlength="80" autocomplete="off">
         </div>
-
         <div class="kisiler" id="kisiler"></div>
         <button type="button" class="ekle" id="ekle" hidden>Üye ekle</button>
+        <p class="hata" role="alert"></p>
+        <div class="gezin"><button type="button" class="geri">Geri</button><button type="button" class="ana ileri">Devam et <svg width="20" height="14" viewBox="0 0 20 14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M1 7h17M12.5 1.5 18 7l-5.5 5.5"/></svg></button></div>
+      </section>
 
+      <section class="adim" hidden>
+        <h2 tabindex="-1">Sunumunu bırak</h2>
         <div>
           <label for="baslik">Sunum başlığı</label>
           <input type="text" id="baslik" name="baslik" maxlength="120" autocomplete="off">
         </div>
-      </div>
-
-      <div class="dosya">
-        <input type="file" id="dosya" accept=".html,.htm,text/html" aria-label="Sunum dosyası (.html, en fazla 3 MB)">
-        <div class="slayt" id="slayt">
-          <label class="birak" for="dosya" id="birak"><b>HTML dosyanı seç</b><span>ya da buraya sürükleyip bırak</span><span class="soluk">En fazla 3 MB</span></label>
+        <div>
+          <input type="file" id="dosya" accept=".html,.htm,text/html" aria-label="Sunum dosyası (.html, en fazla 3 MB)">
+          <div class="derinlik"><div class="slayt" id="slayt">
+            <label class="birak" for="dosya" id="birak">
+              <svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M24 31V9m-9 9 9-9 9 9"/><path d="M7 31v5a4 4 0 0 0 4 4h26a4 4 0 0 0 4-4v-5"/></svg>
+              <b>HTML dosyanı seç</b><span>ya da sürükleyip bırak, en fazla 3 MB</span>
+            </label>
+          </div></div>
         </div>
         <div class="dosya-satir" id="dosya-satir" hidden><span id="dosya-adi"></span><button type="button" id="degistir">Değiştir</button></div>
         <p class="uyari" id="uyari" role="status" hidden></p>
-        <p class="hata" id="hata" role="alert"></p>
-        <button class="ana gonder" id="gonder"><span id="gonder-yazi">Sunumu gönder</span></button>
-        <p class="soluk">Bilgilerini ve sunumunu yalnızca dersin hocası görür.</p>
-      </div>
+        <p class="hata" role="alert"></p>
+        <div class="gezin"><button type="button" class="geri">Geri</button><button class="ana" id="gonder"><span id="gonder-yazi">Sunumu gönder</span></button></div>
+        <p class="gizlilik">Bilgilerini ve sunumunu yalnızca dersin hocası görür.</p>
+      </section>
     </form>
+
+    <section class="bilet" id="tamam" tabindex="-1" hidden>
+      <svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="56"/><path pathLength="100" d="m36 62 17 17 32-36"/></svg>
+      <h2>Sunumun teslim edildi</h2>
+      <dl><dt id="kim-etiket">Teslim eden</dt><dd id="kim"></dd><dt>Sunum</dt><dd id="ne"></dd><dt>Zaman</dt><dd id="zaman"></dd><dt>Teslim no</dt><dd id="numara"></dd></dl>
+      <p>Bu ekranın görüntüsünü saklayabilirsin.</p>
+      <button type="button" id="yeni">Yeni teslim yap</button>
+    </section>
   </div>
-
-  <section class="tamam" id="tamam" tabindex="-1" hidden>
-    <svg class="onay" viewBox="0 0 160 130" fill="none" aria-hidden="true">
-      <g class="duman"><path pathLength="100" d="M50 40c-9-9-9-15 0-24s0-12 0-16"/><path pathLength="100" d="M80 40c-9-9-9-15 0-24s0-12 0-16"/><path pathLength="100" d="M110 40c-9-9-9-15 0-24s0-12 0-16"/></g>
-      <rect x="16" y="46" width="128" height="76" rx="6"/>
-      <path class="tik" pathLength="100" d="M58 85l16 16 30-33"/>
-    </svg>
-    <h1>Sunumun teslim edildi</h1>
-    <p id="ozet"></p>
-    <p class="soluk">Teslim numarası: <span id="numara"></span>. Bu ekranın görüntüsünü saklayabilirsin.</p>
-    <button type="button" id="yeni">Yeni teslim yap</button>
-  </section>
 </main>
-
 <script src="/teslim.js" type="module"></script>
 </body>
 </html>

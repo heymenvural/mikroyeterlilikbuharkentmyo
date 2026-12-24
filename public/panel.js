@@ -17,7 +17,7 @@ async function istek(yol, ayar) {
 }
 function goster(girisli) {
   $('kapi').hidden = girisli;
-  $('panel').hidden = $('cikis').hidden = !girisli;
+  $('panel').hidden = !girisli;
   if (!girisli) $('sifre').focus();
 }
 function hataGoster(e) {
@@ -39,7 +39,8 @@ async function yukle() {
 
 function satir(t) {
   const adres = `/api/teslim?id=${encodeURIComponent(t.id)}`;
-  const kisiler = t.kisiler.map((k) => k.adSoyad + (k.no ? ` (${k.no})` : '')).join(', ');
+  const kisiler = el('table', {}, el('tbody', {}, ...t.kisiler.map((k) =>
+    el('tr', {}, ...[k.adSoyad, k.no, k.bolum, k.sinif].map((m) => el('td', { textContent: m }))))));
   const kim = t.tur === 'grup' ? t.grupAdi : t.kisiler[0].adSoyad;
   const tarih = new Date(t.tarih).toLocaleString('tr', { dateStyle: 'medium', timeStyle: 'short' });
   const silDugme = el('button', { type: 'button', className: 'sil', textContent: 'Sil' });
@@ -54,8 +55,10 @@ function satir(t) {
     } catch (e) { silDugme.disabled = false; hataGoster(e); }
   };
   return el('li', {},
-    el('div', {}, el('h2', { textContent: t.baslik }), el('p', { textContent: t.tur === 'grup' ? `${kim}: ${kisiler}` : kisiler })),
-    el('p', { className: 'kunye soluk', textContent: `${t.tur === 'grup' ? 'Grup' : 'Bireysel'}, ${tarih}, ${Math.max(1, Math.round(t.boyut / 1024)).toLocaleString('tr')} KB` }),
+    el('div', {},
+      el('h2', { textContent: t.baslik }),
+      el('p', { className: 'kunye', textContent: `${t.tur === 'grup' ? `Grup: ${kim}` : 'Bireysel'}, ${tarih}, ${Math.max(1, Math.round(t.boyut / 1024)).toLocaleString('tr')} KB` }),
+      kisiler),
     el('div', { className: 'islem' },
       el('a', { className: 'dugme ana', href: adres, target: '_blank', rel: 'noopener', textContent: 'Aç' }),
       el('a', { className: 'dugme', href: `${adres}&indir=1`, textContent: 'İndir' }),
@@ -64,7 +67,7 @@ function satir(t) {
 
 function ciz() {
   const aranan = kucuk($('ara').value.trim());
-  const uygun = teslimler.filter((t) => kucuk([t.baslik, t.grupAdi, ...t.kisiler.flatMap((k) => [k.adSoyad, k.no])].join(' ')).includes(aranan));
+  const uygun = teslimler.filter((t) => kucuk([t.baslik, t.grupAdi, ...t.kisiler.flatMap((k) => [k.adSoyad, k.no, k.bolum, k.sinif])].join(' ')).includes(aranan));
   $('sayi').textContent = `${teslimler.length} teslim`;
   $('liste').replaceChildren(...(uygun.length ? uygun.map((t, i) => { const li = satir(t); li.style.setProperty('--sira', Math.min(i, 12)); return li; }) : [el('p', {
     className: 'bos', textContent: teslimler.length ? 'Aramanıza uyan teslim yok.' : 'Henüz teslim yok. Teslim sayfasının bağlantısını öğrencilerinizle paylaşın.',

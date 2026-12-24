@@ -5,6 +5,7 @@ import { hata, json } from '../lib/yanit.js';
 
 const EN_BUYUK = 3 * 1024 * 1024;
 const EN_COK_UYE = 10;
+const SINIFLAR = ['1. sınıf', '2. sınıf', 'Diğer'];
 const KIMLIK = /^\d{13}-[0-9a-f]{12}$/;
 
 const temiz = (deger, uzunluk) =>
@@ -30,9 +31,14 @@ export async function POST(request) {
   const grupAdi = tur === 'grup' ? temiz(form.get('grupAdi'), 80) : '';
   if (tur === 'grup' && !grupAdi) return hata('Grup adını yazın.', 400);
 
-  const nolar = form.getAll('no');
-  const kisiler = form.getAll('adSoyad').map((ad, i) => ({ adSoyad: temiz(ad, 80), no: temiz(nolar[i], 20) }));
+  const [nolar, bolumler, siniflar] = ['no', 'bolum', 'sinif'].map((ad) => form.getAll(ad));
+  const kisiler = form.getAll('adSoyad').map((ad, i) => ({
+    adSoyad: temiz(ad, 80), no: temiz(nolar[i], 20), bolum: temiz(bolumler[i], 80), sinif: temiz(siniflar[i], 20),
+  }));
+  if (kisiler.some((k) => !/^\d{4,20}$/.test(k.no))) return hata('Öğrenci numaraları yalnızca rakamlardan oluşmalı.', 400);
   if (kisiler.some((k) => !k.adSoyad.includes(' '))) return hata('Herkesin adını ve soyadını yazın.', 400);
+  if (kisiler.some((k) => !k.bolum)) return hata('Herkesin bölümünü yazın.', 400);
+  if (kisiler.some((k) => !SINIFLAR.includes(k.sinif))) return hata('Herkesin sınıfını seçin.', 400);
   if (tur === 'bireysel' && kisiler.length !== 1) return hata('Bireysel teslimde tek kişi olmalı.', 400);
   if (tur === 'grup' && (kisiler.length < 2 || kisiler.length > EN_COK_UYE))
     return hata(`Grupta 2 ile ${EN_COK_UYE} arasında kişi olmalı.`, 400);

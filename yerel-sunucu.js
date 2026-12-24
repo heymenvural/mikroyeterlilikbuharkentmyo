@@ -1,6 +1,5 @@
 // Yalnızca bilgisayarda denemek için: npm run dev  (Vercel bunu kullanmaz)
 process.env.DEPO = 'yerel';
-process.env.PANEL_SIFRESI ||= 'deneme1234';
 const { createServer } = await import('node:http');
 const { readFile } = await import('node:fs/promises');
 const path = await import('node:path');
@@ -32,4 +31,4 @@ createServer(async (req, res) => {
     if (e.code !== 'ENOENT') console.error(e);
     res.writeHead(e.code === 'ENOENT' ? 404 : 500).end();
   }
-}).listen(PORT, () => console.log(`http://localhost:${PORT}  (panel: /panel, şifre: ${process.env.PANEL_SIFRESI})`));
+}).listen(PORT, () => console.log(`http://localhost:${PORT}  (panel: /panel)`));
