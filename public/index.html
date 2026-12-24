@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sunum Teslimi | Mikro Yeterlilik, Buharkent MYO</title>
+<meta name="description" content="Mikro yeterlilik dersi için HTML sunum teslim sayfası.">
+<link rel="icon" href="/simge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/stil.css">
+</head>
+<body>
+<header class="kap ust"><span>Buharkent MYO, Mikro Yeterlilik</span><a href="/panel">Hoca girişi</a></header>
+
+<main class="kap">
+  <div id="form-bolumu">
+    <div class="giris">
+      <svg class="buhar" viewBox="0 0 500 220" preserveAspectRatio="xMidYMax meet" fill="none" aria-hidden="true">
+        <path pathLength="100" d="M70 220c-26 -28 -26 -44 0 -72s26 -44 0 -72s-26 -44 0 -76"/>
+        <path pathLength="100" d="M160 220c-34 -28 -34 -44 0 -72s34 -44 0 -72s-34 -44 0 -76"/>
+        <path pathLength="100" d="M250 220c-28 -28 -28 -44 0 -72s28 -44 0 -72s-28 -44 0 -76"/>
+        <path pathLength="100" d="M340 220c-36 -28 -36 -44 0 -72s36 -44 0 -72s-36 -44 0 -76"/>
+        <path pathLength="100" d="M430 220c-26 -28 -26 -44 0 -72s26 -44 0 -72s-26 -44 0 -76"/>
+      </svg>
+      <h1>HTML sunumunu teslim et</h1>
+      <p>Bilgilerini yaz, sunumunu seç, önizlemesine bak ve gönder. Sunum tek bir .html dosyası olmalı ve 3 MB’ı geçmemeli.</p>
+    </div>
+
+    <form id="form" class="teslim" novalidate>
+      <div class="alanlar">
+        <fieldset>
+          <legend>Sunumu nasıl hazırladın?</legend>
+          <div class="secim">
+            <label><input type="radio" name="tur" value="bireysel" checked><span>Bireysel</span></label>
+            <label><input type="radio" name="tur" value="grup"><span>Grup</span></label>
+          </div>
+        </fieldset>
+
+        <div id="grup-alani" hidden>
+          <label for="grupAdi">Grup adı</label>
+          <input type="text" id="grupAdi" name="grupAdi" maxlength="80" autocomplete="off">
+        </div>
+
+        <div class="kisiler" id="kisiler"></div>
+        <button type="button" class="ekle" id="ekle" hidden>Üye ekle</button>
+
+        <div>
+          <label for="baslik">Sunum başlığı</label>
+          <input type="text" id="baslik" name="baslik" maxlength="120" autocomplete="off">
+        </div>
+      </div>
+
+      <div class="dosya">
+        <input type="file" id="dosya" accept=".html,.htm,text/html" aria-label="Sunum dosyası (.html, en fazla 3 MB)">
+        <div class="slayt" id="slayt">
+          <label class="birak" for="dosya" id="birak"><b>HTML dosyanı seç</b><span>ya da buraya sürükleyip bırak</span><span class="soluk">En fazla 3 MB</span></label>
+        </div>
+        <div class="dosya-satir" id="dosya-satir" hidden><span id="dosya-adi"></span><button type="button" id="degistir">Değiştir</button></div>
+        <p class="uyari" id="uyari" role="status" hidden></p>
+        <p class="hata" id="hata" role="alert"></p>
+        <button class="ana gonder" id="gonder"><span id="gonder-yazi">Sunumu gönder</span></button>
+        <p class="soluk">Bilgilerini ve sunumunu yalnızca dersin hocası görür.</p>
+      </div>
+    </form>
+  </div>
+
+  <section class="tamam" id="tamam" tabindex="-1" hidden>
+    <svg class="onay" viewBox="0 0 160 130" fill="none" aria-hidden="true">
+      <g class="duman"><path pathLength="100" d="M50 40c-9-9-9-15 0-24s0-12 0-16"/><path pathLength="100" d="M80 40c-9-9-9-15 0-24s0-12 0-16"/><path pathLength="100" d="M110 40c-9-9-9-15 0-24s0-12 0-16"/></g>
+      <rect x="16" y="46" width="128" height="76" rx="6"/>
+      <path class="tik" pathLength="100" d="M58 85l16 16 30-33"/>
+    </svg>
+    <h1>Sunumun teslim edildi</h1>
+    <p id="ozet"></p>
+    <p class="soluk">Teslim numarası: <span id="numara"></span>. Bu ekranın görüntüsünü saklayabilirsin.</p>
+    <button type="button" id="yeni">Yeni teslim yap</button>
+  </section>
+</main>
+
+<script src="/teslim.js" type="module"></script>
+</body>
+</html>

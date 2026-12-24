@@ -1,0 +1,14 @@
+{
+  "name": "mikro-yeterlilik-sunum-teslimi",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": "22.x"
+  },
+  "scripts": {
+    "dev": "node yerel-sunucu.js"
+  },
+  "dependencies": {
+    "@vercel/blob": "^3.0.1"
+  }
+}

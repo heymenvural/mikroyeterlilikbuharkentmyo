@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Hoca Paneli | Mikro Yeterlilik</title>
+<link rel="icon" href="/simge.svg" type="image/svg+xml">
+<link rel="stylesheet" href="/stil.css">
+</head>
+<body>
+<header class="kap ust"><a href="/">Teslim sayfası</a><button type="button" id="cikis" hidden>Çıkış yap</button></header>
+<main class="kap">
+  <form class="kapi" id="kapi" hidden>
+    <h1>Hoca paneli</h1>
+    <div><label for="sifre">Şifre</label><input type="password" id="sifre" autocomplete="current-password" required></div>
+    <p class="hata" id="giris-hata" role="alert"></p>
+    <button class="ana">Giriş yap</button>
+  </form>
+  <section id="panel" hidden>
+    <div class="arac">
+      <h1 id="sayi">Teslimler</h1>
+      <div><label for="ara">Ara</label><input type="search" id="ara" placeholder="İsim, grup veya başlık"></div>
+      <button type="button" id="yenile">Yenile</button>
+    </div>
+    <p class="hata" id="hata" role="alert"></p>
+    <ul class="liste" id="liste"></ul>
+  </section>
+</main>
+<script src="/panel.js" type="module"></script>
+</body>
+</html>
