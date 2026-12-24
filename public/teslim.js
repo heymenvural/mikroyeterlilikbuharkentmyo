@@ -72,7 +72,7 @@ function kisileriDuzenle() {
   $('grupAdi').disabled = !grup;
   $('ekle').hidden = !grup || satirlar.length >= EN_COK_UYE;
 }
-form.querySelectorAll('[name=tur]').forEach((r) => r.addEventListener('change', () => { kisileriDuzenle(); sahne.puf(0.5); }));
+form.querySelectorAll('[name=tur]').forEach((r) => r.addEventListener('change', () => { kisileriDuzenle(); sahne.puf(0.2); }));
 $('ekle').onclick = () => { const satir = kisiEkle(); kisileriDuzenle(); acilma(satir); satir.querySelector('input').focus(); };
 
 /* Dosya */
@@ -212,7 +212,7 @@ function adimaGit(yeni) {
   });
   [...adimlar[adim].children].filter((o) => !o.hidden).forEach((o, i) =>
     oynat(o, [{ opacity: 0, transform: `translateX(${60 * yon}px)` }, { opacity: 1, transform: 'none' }], { duration: 520, delay: i * 55, fill: 'backwards' }));
-  sahne.puf(0.6);
+  sahne.puf(0.2);
   olcekle();
   adimlar[adim].querySelector('h2').focus({ preventScroll: true });
   if ($('kart').getBoundingClientRect().top < 0) $('kart').scrollIntoView({ behavior: hareketli.matches ? 'smooth' : 'auto' });
@@ -232,7 +232,7 @@ form.onsubmit = async (e) => {
   $('gonder-yazi').textContent = 'Gönderiliyor…';
   try {
     const sonuc = await yolla(veri);
-    sahne.puf(2.2);
+    sahne.puf(0.8);
     await oynat($('slayt'), [
       { transform: 'none', opacity: 1 },
       { transform: 'translateY(14px) scale(.97)', opacity: 1, offset: 0.3 },
@@ -297,9 +297,8 @@ function sayacCiz() {
   const kalan = Math.ceil((SON_TESLIM - Date.now()) / 1000);
   const tarih = SON_TESLIM.toLocaleString('tr', { timeZone: 'Europe/Istanbul', day: 'numeric', month: 'long', weekday: 'long' });
   if (kalan <= 0) {
-    $('sayac').classList.add('gecti');
-    $('sure-doldu').hidden = false;
-    $('son').textContent = `Son teslim ${tarih}, saat 10.00 idi. Sunumunu yine de gönderebilirsin.`;
+    $('sayac').hidden = true;
+    $('son').textContent = `Teslim saati geçti (${tarih}, 10.00). Sunumunu yine de gönderebilirsin.`;
     return;
   }
   const degerler = { gun: String(Math.floor(kalan / 86400)) };

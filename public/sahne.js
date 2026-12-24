@@ -26,7 +26,7 @@ void main() {
   renk = mix(renk, vec3(.74, .22, .27), clamp(pow(s, 2.6) * 1.1 * (1. - y * .75), 0., .5));
   renk += vec3(1., .62, .25) * pow(max(0., 1. - y * 1.9), 3.) * (.16 + guc * .28) * (.4 + f);
   renk += (rast(gl_FragCoord.xy + fract(zaman)) - .5) * .022;
-  gl_FragColor = vec4(renk, 1.);
+  gl_FragColor = vec4(mix(vec3(.105, .035, .075), renk, .42), 1.); // sakin: buhar geri planda kalsın
 }`;
 
 export function sahneKur(tuval) {
@@ -69,7 +69,7 @@ export function sahneKur(tuval) {
     onceki = an;
     guc += (taban - guc) * Math.min(1, dt * 1.6);
     zaman += dt;
-    akis += dt * (0.07 + guc * 0.35);
+    akis += dt * (0.04 + guc * 0.2);
     fare.x += (hedef.x - fare.x) * 0.08;
     fare.y += (hedef.y - fare.y) * 0.08;
     ciz();
