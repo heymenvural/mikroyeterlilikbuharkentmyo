@@ -133,6 +133,8 @@ button:disabled { cursor: progress; }
 /* Panel */
 .kapi { max-width: 26rem; min-height: 90dvh; margin-inline: auto; display: grid; align-content: center; }
 .kapi .kart { display: grid; gap: 1.2rem; }
+.goster { display: flex; align-items: center; gap: .6rem; min-height: 2.75rem; margin: 0; font-weight: 400; cursor: pointer; }
+.goster input { width: 1.25rem; height: 1.25rem; margin: 0; accent-color: var(--incir); }
 .kapi h1 { font-size: 2.4rem; }
 .arac { display: flex; flex-wrap: wrap; gap: .8rem; align-items: end; padding-block: 2.5rem 1.75rem; }
 .arac h1 { flex: 1 1 14rem; font-size: 2.4rem; font-weight: 700; }

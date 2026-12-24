@@ -3,7 +3,7 @@
 import { randomBytes } from 'node:crypto';
 import { anahtarUret, ozet } from './lib/oturum.js';
 
-const sifre = process.argv[2] || '';
+const sifre = (process.argv[2] || '').replace(/\s/g, ''); // girişte de boşluklar yok sayılır
 if (sifre.length < 8) {
   console.error('En az 8 karakterlik bir şifre verin.');
   process.exit(1);

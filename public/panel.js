@@ -85,6 +85,7 @@ $('kapi').onsubmit = async (e) => {
     await yukle();
   } catch (err) { $('giris-hata').textContent = err.message; } finally { dugme.disabled = false; }
 };
+$('goster').onchange = (e) => { $('sifre').type = e.target.checked ? 'text' : 'password'; };
 $('cikis').onclick = async () => {
   try { await istek('/api/giris', { method: 'DELETE' }); teslimler = []; $('liste').replaceChildren(); goster(false); } catch (e) { hataGoster(e); }
 };
